@@ -559,7 +559,6 @@ void Smbll_TitleScreen_3_GameMenuRoutine() {
     Smbll_sub_AB68();
     if (demo_timer) {
       v0 = 0;
-      printf("Wtf is A\n");
       if (__CFSHL__(v0, 1))
         Smbll_sub_86FC(9);
       sound_ch3 = 41;
