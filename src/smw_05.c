@@ -2354,6 +2354,11 @@ bool LoadLevel() {  // 05d796
     if (flag_use_secondary_entrance) {
       uint16 j = r14w;
       r14w = (r14w & ~0xff) | kLevelInfo_05F800[j];
+      // Lunar Magic keeps bit 8 of a secondary entrance's destination level in bit 3 of
+      // its $05FE00 byte. Without it an entrance into level 1xx loaded level 0xx (the ROM
+      // cross-check hid this by restoring the ROM's state).
+      if (HAS_LM_FEATURE(kLmFeature_LoadLevel))
+        r14w = (kLm5FE00[j] & 8) << 5 | kLevelInfo_05F800[j];
       uint8 r0 = kLevelInfo_05FA00[j];
       LOBYTE(player_ypos) = kLoadLevel_DATA_05D730[r0 & 0xF];
       HIBYTE(player_ypos) = kLoadLevel_DATA_05D740[r0 & 0xF];
