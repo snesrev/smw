@@ -777,7 +777,10 @@ def print_all(args):
     r = b''
     if lm_feat.flags & kLmFeature_CustomTitleScreenDemo:
       p = get_24(get_24(0x9c70) + 0x10F6B0 - 0x10F68D) - 2
-      r = get_bytes(p, get_rats_size(p))
+      # When the demo reaches its 0xFF end mark, LmHook_CustomTitleScreenDemo still loads
+      # the timer two bytes after it, past the block's end (the next block's RATS tag in
+      # the ROM). Carry those bytes so the C code reads what the ROM reads.
+      r = get_bytes(p, get_rats_size(p) + 2)
     add_asset_uint8('kLmTitleScreenMoves', r)
 
   add_custom_title_screen()
