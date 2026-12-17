@@ -314,6 +314,11 @@ LABEL_52:
     }
     if (flag_pause >> 1) {
       uint8 arr0[2];
+      // The direction of each axis is the sign of the 16-bit distance, as on the ROM. The
+      // low byte's bit 7 (used before) points the wrong way once the camera is 128+ px from
+      // where it returns to: after a long free-scroll the map scrolled away from Mario.
+      bool neg[2] = { (int16)(ow_scroll_camera_xpos - mirror_current_layer1_xpos) < 0,
+                      (int16)(ow_scroll_camera_ypos - mirror_current_layer1_ypos) < 0 };
       uint16 v1 = ow_scroll_camera_ypos - mirror_current_layer1_ypos;
       arr0[1] = ow_scroll_camera_ypos - mirror_current_layer1_ypos;
       if ((int16)(ow_scroll_camera_ypos - mirror_current_layer1_ypos) < 0)
@@ -333,12 +338,12 @@ LABEL_52:
       }
       if ((uint8)v3 >= 2) {
         v5 = SnesDivide(arr[v4] << 8, v3) >> 2;
-        if ((arr0[v4] & 0x80) != 0)
+        if (neg[v4])
           LOBYTE(v5) = -(int8)v5;
         arr0[v4] = v5;
         uint8 v6 = v4 ^ 1;
         uint8 v7 = 64;
-        if ((arr0[v6] & 0x80) != 0)
+        if (neg[v6])
           v7 = -64;
         arr0[v6] = v7;
         uint8 v8 = 1;
